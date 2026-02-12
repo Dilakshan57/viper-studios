@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Color Palette - Gaming/Cyber HSL */
+  --hue: 280;
+  /* Neon Violet */
+  --primary: hsl(var(--hue), 100%, 70%);
+  --primary-glow: hsla(var(--hue), 100%, 70%, 0.4);
+  --secondary: hsl(190, 100%, 50%);
+  /* Cyber Cyan */
+  --accent: hsl(320, 100%, 60%);
+  /* Hot Pink */
+
+  --bg-dark: hsl(250, 25%, 4%);
+  --bg-dark-soft: hsl(250, 25%, 8%);
+  --text-main: hsl(0, 0%, 98%);
+  --text-muted: hsl(250, 10%, 65%);
+
+  --glass-bg: rgba(10, 10, 20, 0.4);
+  --glass-border: rgba(var(--primary-rgb), 0.2);
+  --glass-blur: blur(20px);
+
+  /* Helper RGB for rgba() usage */
+  --primary-rgb: 180, 80, 255;
+  --secondary-rgb: 0, 212, 255;
+
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Utility with Neon Border */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(138, 43, 226, 0.2);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: 0.5s;
+}
+
+.glass:hover::after {
+  left: 100%;
+}
+
+.glass-hover {
+  transition: var(--transition-smooth);
+}
+
+.glass-hover:hover {
+  background: rgba(var(--primary-rgb), 0.05);
+  border-color: var(--primary);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--primary-glow);
+}
+
+/* Responsive Grid */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  z-index: 1000;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  :root {
+    --glass-blur: blur(10px);
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  h1 {
+    font-size: 3rem !important;
+  }
+
+  h2 {
+    font-size: 2.2rem !important;
+  }
+
+  h3 {
+    font-size: 1.5rem !important;
+  }
+
+  p {
+    font-size: 1rem !important;
+  }
+
+  section {
+    padding: 4rem 0 !important;
+  }
+
+  .glass-hover:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+/* Layout Refinement: 7% Side Gutter */
+@media (min-width: 769px) {
+
+  main>section:not(:first-of-type),
+  footer {
+    padding-left: 7% !important;
+    padding-right: 7% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.8rem !important;
+  }
+}
